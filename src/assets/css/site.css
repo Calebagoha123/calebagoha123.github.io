@@ -117,11 +117,10 @@ nav {
   font-size: .75rem;
   opacity: 0;
 }
-.swatch:is(:hover, :focus-visible) span { opacity: 1; }
-a:focus-visible { outline: 1px dashed var(--foreground); outline-offset: 3px; }
-@media (hover: none) {
-  .swatch span { opacity: 1; }
+@media (min-width: 769px) and (hover: hover) {
+  .swatch:is(:hover, :focus-visible) span { opacity: 1; }
 }
+a:focus-visible { outline: 1px dashed var(--foreground); outline-offset: 3px; }
 
 .writing-group + .writing-group { margin-top: 1.75rem; }
 .writing-group h1 {
