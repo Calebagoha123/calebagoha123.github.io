@@ -123,8 +123,8 @@ a:focus-visible { outline: 1px dashed var(--foreground); outline-offset: 3px; }
   .swatch span { opacity: 1; }
 }
 
-.writing-group { margin-top: 1.75rem; }
-.writing-group h2 {
+.writing-group + .writing-group { margin-top: 1.75rem; }
+.writing-group h1 {
   margin: 0 0 .75rem;
   font-size: inherit;
 }
