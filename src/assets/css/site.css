@@ -43,14 +43,15 @@
 body {
   margin: 0;
   display: grid;
-  grid-template-rows: 1fr auto;
-  min-height: 100vh;
-  min-height: 100svh;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
   background: var(--background);
   color: var(--foreground);
   font: .875rem/1.6 "Berkeley Mono", monospace;
 }
 main {
+  overflow-y: auto;
   display: grid;
   place-items: center;
   padding: 5rem max(6vw, 20px) 2rem;
@@ -74,7 +75,7 @@ section h1 { font-size: inherit; margin: 0 0 .65em; }
 section p { margin: 0; }
 nav {
   display: flex;
-  width: min(212px, 100%);
+  width: min(276px, 100%);
   margin-inline: auto;
   padding: 1rem 0 max(1.5rem, env(safe-area-inset-bottom));
 }
@@ -101,6 +102,7 @@ nav {
 .swatch.writing { --color: var(--writing); }
 .swatch.home { --color: var(--home); }
 .swatch.updates { --color: var(--updates); }
+.swatch.random { --color: #427862; }
 .swatch[aria-current] { flex-grow: 1.32; }
 .swatch:focus-visible { flex-grow: 1.85; }
 @media (hover: hover) {
@@ -217,3 +219,40 @@ a:focus-visible { outline: 1px dashed var(--foreground); outline-offset: 3px; }
 @keyframes page-out {
   to { transform: translateX(calc(0px - var(--slide-from))); }
 }
+
+.page-random main { grid-template-columns: minmax(0, 1fr); }
+.random { min-width: 0; }
+.interest { margin-top: 2rem; }
+.interest p + p { margin-top: 1lh; }
+.personal-best { text-decoration: underline dotted; text-underline-offset: .22em; }
+.cover-shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(96px, calc((100% - 48px) / 4), 118px);
+  gap: 16px;
+  margin: 18px 0 0;
+  padding: 3px 3px 8px;
+  overflow-x: auto;
+  list-style: none;
+}
+.cover-shelf img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cover-shelf .poster-link { display: block; color: inherit; border: 0; }
+.cover-shelf li { position: relative; align-self: start; }
+.cover-label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: .4rem;
+  background: rgb(17 17 17 / 94%);
+  color: #eee;
+  font-size: .68rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+}
+.cover-label b { display: block; margin-bottom: .2em; }
+.cover-shelf li:is(:hover, :focus-within) .cover-label { opacity: 1; }

@@ -51,7 +51,7 @@
 <body class="page-{{ section }}">
   <main aria-label="{{ section | capitalize }}">{{ content | safe }}</main>
   <nav aria-label="Site navigation">
-    {% for destination in ["writing", "home", "updates"] %}
+    {% for destination in ["writing", "home", "updates", "random"] %}
       <a class="swatch {{ destination }}" href="{% if destination == 'home' %}/{% else %}/{{ destination }}/{% endif %}"{% if destination == section %} aria-current="page"{% endif %}>
         <span>{{ destination | capitalize }}</span>
       </a>
