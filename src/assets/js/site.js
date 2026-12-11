@@ -14,19 +14,19 @@
     "#9a3038",
     "#812d62",
     "#52378a",
-    "#344991",
-    "#417862",
-    "#778c4c",
+    "#344891",
+    "#427862",
+    "#778c4d",
     "#4ba6e8",
-    "#fcef5a",
+    "#fcf05a",
     "#b82683"
   ];
 
   function initialiseLinkPalette() {
-    const links = document.querySelectorAll("a:not(.section-nav__item):not(.personality-token)");
+    const links = [...document.querySelectorAll("main a")].filter(link => !link.style.getPropertyValue("--link-accent"));
+    const start = document.body.classList.contains("page-writing") ? 1 : 0;
     links.forEach((link, index) => {
-      link.classList.add("palette-link");
-      link.style.setProperty("--link-accent", LINK_ACCENTS[index % LINK_ACCENTS.length]);
+      link.style.setProperty("--link-accent", LINK_ACCENTS[(start + index) % LINK_ACCENTS.length]);
     });
   }
 
@@ -149,6 +149,12 @@
     window.addEventListener("scroll", updateVisibility, { passive: true });
     button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     updateVisibility();
+  }
+
+  const emailLink = document.querySelector("[data-mail-user]");
+  if (emailLink) {
+    emailLink.href = "mailto:" + emailLink.dataset.mailUser + "@" + emailLink.dataset.mailDomain;
+    emailLink.hidden = false;
   }
 
   initialiseLinkPalette();
