@@ -4,31 +4,31 @@ title: Random — Caleb Agoha
 description: My running goals, favorite movies, recent reads, and football memories.
 section: random
 films:
-  - { title: "Kill Bill: Vol. 1", image: kill-bill.jpg, slug: kill-bill-vol-1, director: Quentin Tarantino }
-  - { title: Oppenheimer, image: oppenheimer.jpg, slug: oppenheimer-2023, director: Christopher Nolan }
-  - { title: City of God, image: city-of-god.jpg, slug: city-of-god, director: Fernando Meirelles and Kátia Lund }
-  - { title: Uncut Gems, image: uncut-gems.jpg, slug: uncut-gems, director: Josh and Benny Safdie }
+  - { title: "Kill Bill: Vol. 1", image: kill-bill.webp, width: 354, height: 471, slug: kill-bill-vol-1, director: Quentin Tarantino }
+  - { title: Oppenheimer, image: oppenheimer.webp, width: 354, height: 527, slug: oppenheimer-2023, director: Christopher Nolan }
+  - { title: City of God, image: city-of-god.webp, width: 354, height: 501, slug: city-of-god, director: Fernando Meirelles and Kátia Lund }
+  - { title: Uncut Gems, image: uncut-gems.webp, width: 230, height: 345, slug: uncut-gems, director: Josh and Benny Safdie }
 books:
-  - { title: Catch-22, author: Joseph Heller, image: catch-22.jpg }
-  - { title: Dune, author: Frank Herbert, image: dune.jpg }
-  - { title: The Famished Road, author: Ben Okri, image: the-famished-road.jpg }
-  - { title: The Art of Doing Science and Engineering, author: Richard W. Hamming, image: hamming.jpg }
+  - { title: Catch-22, author: Joseph Heller, image: catch-22.webp, width: 180, height: 278 }
+  - { title: Dune, author: Frank Herbert, image: dune.webp, width: 180, height: 271 }
+  - { title: The Famished Road, author: Ben Okri, image: the-famished-road.webp, width: 180, height: 277 }
+  - { title: The Art of Doing Science and Engineering, author: Richard W. Hamming, image: hamming.webp, width: 354, height: 524 }
 ---
 <section class="random">
   <h1>Random</h1>
   <p>I <a href="https://www.strava.com/athletes/204702388" target="_blank" rel="noopener">run</a> (sometimes). My goal is to run a 5K in under 20 minutes. My current PB is <span class="personal-best">24:13</span>.</p>
 
   <div class="interest">
-    <p>I play football. I played winger for <a href="https://mcr.keble.ox.ac.uk/" target="_blank" rel="noopener">Keble College MCR</a>, where we won the division in 2025/26! I was voted best non-Keble player (my college didn’t have a team). In Amsterdam, I played for Spartak. We came 3rd in the university tournament 3 times in a row…</p>
+    <p>I play football. I played winger for <a style="--link-accent: #9b5234" href="https://mcr.keble.ox.ac.uk/" target="_blank" rel="noopener">Keble College MCR</a>, where we won the division in 2025/26! I was voted best non-Keble player (my college didn’t have a team). In Amsterdam, I played for Spartak. We came 3rd in the university tournament 3 times in a row…</p>
   </div>
 
   <div class="interest">
-    <p>I watch <a href="https://letterboxd.com/vcaleb/" target="_blank" rel="noopener">movies</a>. My current top four:</p>
+    <p>I watch <a style="--link-accent: #9a3038" href="https://letterboxd.com/vcaleb/" target="_blank" rel="noopener">movies</a>. My current top four:</p>
     <ul class="cover-shelf" aria-label="Favorite films">
       {% for film in films %}
         <li>
           <a class="poster-link" href="https://letterboxd.com/film/{{ film.slug }}/" target="_blank" rel="noopener">
-            <img src="/assets/films/{{ film.image }}" alt="{{ film.title }}, directed by {{ film.director }}">
+            <img src="/assets/films/{{ film.image }}" width="{{ film.width }}" height="{{ film.height }}" loading="lazy" decoding="async" alt="{{ film.title }}, directed by {{ film.director }}">
             <span class="cover-label" aria-hidden="true"><b>{{ film.title }}</b>{{ film.director }}</span>
           </a>
         </li>
@@ -41,7 +41,7 @@ books:
     <ul class="cover-shelf" aria-label="Recent reads">
       {% for book in books %}
         <li tabindex="0">
-          <img src="/assets/books/{{ book.image }}" alt="{{ book.title }} by {{ book.author }}">
+          <img src="/assets/books/{{ book.image }}" width="{{ book.width }}" height="{{ book.height }}" loading="lazy" decoding="async" alt="{{ book.title }} by {{ book.author }}">
           <span class="cover-label" aria-hidden="true"><b>{{ book.title }}</b>{{ book.author }}</span>
         </li>
       {% endfor %}

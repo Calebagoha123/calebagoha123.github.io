@@ -1,5 +1,14 @@
 module.exports = function(eleventyConfig) {
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  for (const asset of [
+    "css/site.css",
+    "js/site.js",
+    "fonts/*.woff2",
+    "films/*.webp",
+    "books/*.webp",
+    "logos/hss-comms.svg"
+  ]) {
+    eleventyConfig.addPassthroughCopy("src/assets/" + asset);
+  }
   eleventyConfig.addPassthroughCopy({ "src/googlef23264493ffa8463.html": "googlef23264493ffa8463.html" });
   eleventyConfig.addPassthroughCopy({ "src/sitemap.xml": "sitemap.xml" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });

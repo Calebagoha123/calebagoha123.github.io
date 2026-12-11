@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Berkeley Mono";
-  src: url("/assets/fonts/BerkeleyMono-Regular.otf") format("opentype");
+  src: url("/assets/fonts/BerkeleyMono-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Berkeley Mono";
-  src: url("/assets/fonts/BerkeleyMono-Bold.otf") format("opentype");
+  src: url("/assets/fonts/BerkeleyMono-Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "Berkeley Mono";
-  src: url("/assets/fonts/BerkeleyMono-Oblique.otf") format("opentype");
+  src: url("/assets/fonts/BerkeleyMono-Oblique.woff2") format("woff2");
   font-style: oblique;
   font-weight: 400;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "Berkeley Mono";
-  src: url("/assets/fonts/BerkeleyMono-Bold-Oblique.otf") format("opentype");
+  src: url("/assets/fonts/BerkeleyMono-Bold-Oblique.woff2") format("woff2");
   font-style: oblique;
   font-weight: 700;
   font-display: swap;

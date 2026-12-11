@@ -52,11 +52,13 @@
   <main aria-label="{{ section | capitalize }}">{{ content | safe }}</main>
   <nav aria-label="Site navigation">
     {% for destination in ["writing", "home", "updates", "random"] %}
-      <a class="swatch {{ destination }}" href="{% if destination == 'home' %}/{% else %}/{{ destination }}/{% endif %}"{% if destination == section %} aria-current="page"{% endif %}>
-        <span>{{ destination | capitalize }}</span>
-      </a>
+      {% if destination == section %}
+        <span class="swatch {{ destination }}" aria-current="page"><span>{{ destination | capitalize }}</span></span>
+      {% else %}
+        <a class="swatch {{ destination }}" href="{% if destination == 'home' %}/{% else %}/{{ destination }}/{% endif %}"><span>{{ destination | capitalize }}</span></a>
+      {% endif %}
     {% endfor %}
   </nav>
-  <script src="/assets/js/site.js" defer></script>
+  {% if section == "home" %}<script src="/assets/js/site.js" defer></script>{% endif %}
 </body>
 </html>

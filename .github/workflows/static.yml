@@ -3,8 +3,6 @@ name: Deploy static content to Pages
 on:
   push:
     branches: ["main"]
-  schedule:
-    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -34,9 +32,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Refresh recent Letterboxd watches
-        run: npm run refresh:letterboxd
-      
       - name: Build site with Eleventy
         run: npm run build
       

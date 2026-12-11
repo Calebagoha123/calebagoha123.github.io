@@ -8,7 +8,7 @@
     "dev": "eleventy --serve --quiet",
     "test": "node --test",
     "refresh:letterboxd": "node scripts/update-letterboxd.mjs",
-    "check": "npm test && npm run refresh:letterboxd && npm run build"
+    "check": "npm test && npm run build"
   },
   "keywords": [],
   "author": "Caleb Agoha",
